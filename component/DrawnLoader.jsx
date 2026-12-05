@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 // The drawn loader for eLogbook and eDoc, in the same style as Super App's own loaders: a line drawing
 // in the accent colour, a status line, and step tags that light up in turn. Styles: .cbld-* in
 // static/css/brand.css. The steps are a cosmetic pace (one every `stepMs`), not real progress:
-// the last one stays lit until the app removes the loader. The drawing stops moving when animations are off.
+// the last one stays lit until the app removes the loader. No message = the drawing (and steps) only. The drawing stops moving when animations are off.
 //   <DrawnLoader art="book" message="Loading your logbook" steps={['SIGN IN', 'FLIGHTS', 'TOTALS', 'READY']} />
 // art: 'book' (logbook pages filling) | 'sync' (phone <-> cloud) | 'docscan' (document being read) | 'copy' (file between folders)
 
@@ -77,7 +77,7 @@ export default function DrawnLoader({ art = 'book', message, steps = [], stepMs 
   return (
     <div className={'cbld ' + className} style={style} role="status" aria-label={message}>
       <div className="cbld-art">{ART[art]}</div>
-      <div className="cbld-msg" aria-hidden="true">{message}{steps[step] ? ` ${steps[step]}…` : '…'}</div>
+      {message && <div className="cbld-msg" aria-hidden="true">{message}{steps[step] ? ` ${steps[step]}…` : '…'}</div>}
       {steps.length > 0 && (
         <div className="cbld-chips" aria-hidden="true">
           {steps.map((s, i) => (
