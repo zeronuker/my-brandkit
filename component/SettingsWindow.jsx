@@ -55,7 +55,7 @@ export default function SettingsWindow({ appName, version, tabs, active, onTab, 
     // cascade: each heading and setting comes in a moment after the one above it
     paneRef.current?.querySelectorAll('.cbs-pane-title, .cbs-pane-hint, .cbs-sec-h, .cbs-row').forEach((el, i) => el.style.setProperty('--i', i))
     setPlaying(true)
-    const t = setTimeout(() => setPlaying(false), ms * 3 + 400)
+    const t = setTimeout(() => setPlaying(false), ms + 24 * 45 + 400) // the longest cascade: 24 steps of 45ms
     return () => clearTimeout(t)
   }, [active]) // eslint-disable-line react-hooks/exhaustive-deps
 

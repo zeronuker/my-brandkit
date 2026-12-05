@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { motionOff } from './motion.js'
 
 const MINT = 'var(--cb-mint)'
 
@@ -35,6 +36,17 @@ export default function SplashScreen({ onFinish }) {
     inner.style.strokeDasharray = innerLen
     outer.style.strokeDashoffset = outerLen
     inner.style.strokeDashoffset = innerLen
+
+    // Animations off: show the finished logo, still, for the hold time
+    if (motionOff()) {
+      outer.style.strokeDashoffset = 0
+      inner.style.strokeDashoffset = 0
+      cBox.style.opacity = '1'
+      wordmarkBox.style.opacity = '1'
+      const t = setTimeout(() => onFinish?.(), HOLD)
+      timersRef.current = [t]
+      return () => clearTimeout(t)
+    }
 
     const gap = 10
     const delta = (wordmarkBox.offsetWidth + gap) / 2
@@ -77,7 +89,7 @@ export default function SplashScreen({ onFinish }) {
   }, [onFinish])
 
   return (
-    <div ref={overlayRef} className="cb-grid-bg" onClick={skip} style={{
+    <div ref={overlayRef} className="cb-grid-bg cb-splash" onClick={skip} style={{
       position: 'fixed',
       inset: 0,
       zIndex: 9999,

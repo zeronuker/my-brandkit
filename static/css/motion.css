@@ -1,0 +1,62 @@
+/* =================================================================
+   ClaudeBorne · Motion
+   One speed, one set of eases and one set of movements for every app.
+   Link it right after brand.css. Rules (see DESIGN.md):
+     dialog/window open = cb-pop-in, spring, 2x speed     every close = 1x speed
+     phone sheet up = 1.15x, down = 1x                    menus drop in/out = 1x
+     content and tab swaps = slide / rise / cascade, 1x (cascade: 45ms a step, at most 24 steps)
+     press = spring; hover lift 1px (mouse only); gliding highlights = spring, 2.2x
+   The app sets --cb-dur on <html> from its Animations setting (260ms normal, 600ms slow,
+   1100ms slower, 0ms off) and <html data-reduce-motion="true"> when animations are off.
+   ================================================================= */
+
+:root {
+  --cb-dur: 260ms;
+  --cb-ease: cubic-bezier(.22, 1, .36, 1);       /* settles softly: entrances, moves */
+  --cb-spring: cubic-bezier(.34, 1.56, .64, 1);  /* overshoots a touch: pops, presses, glides */
+  --cb-ease-in: cubic-bezier(.4, 0, .2, 1);      /* exits */
+}
+
+/* Movements. They use translate/scale (not transform), so they also work on
+   elements that are already positioned with a transform. */
+@keyframes cb-fade-in    { from { opacity: 0; } }
+@keyframes cb-fade-out   { to   { opacity: 0; } }
+@keyframes cb-pop-in     { from { opacity: 0; scale: .94; translate: 0 10px; } }
+@keyframes cb-pop-out    { to   { opacity: 0; scale: .96; translate: 0 6px; } }
+@keyframes cb-sheet-up   { from { translate: 0 100%; } }
+@keyframes cb-sheet-down { to   { translate: 0 100%; } }
+@keyframes cb-drop-in    { from { opacity: 0; translate: 0 -8px; } }
+@keyframes cb-drop-out   { to   { opacity: 0; translate: 0 -8px; } }
+@keyframes cb-slide      { from { opacity: 0; translate: 0 calc(var(--dir, 1) * 36px); } }
+@keyframes cb-rise       { from { opacity: 0; translate: 0 14px; scale: .985; } }
+@keyframes cb-ripple     { to   { scale: 1; opacity: 0; } }
+
+/* Loops: fixed speed, they stop when animations are off */
+@keyframes cb-spin    { to { rotate: 360deg; } }
+@keyframes cb-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes cb-sweep   { from { translate: -100% 0; } to { translate: 100% 0; } }
+@keyframes cb-blink   { 50% { opacity: .35; } }
+
+/* The off switch: the app's "Animations off", or the device's "Reduce motion".
+   Everything jumps straight to its end. Durations go to 0 (not "none") so code that waits
+   for an animation to end still hears that it has. */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

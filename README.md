@@ -10,7 +10,12 @@ Shared ClaudeBorne brand assets + generator tooling, consumed by each app as a g
 - `component/useUpdate.js` — the hook backing `UpdatePrompt`: tracks the running build's own commit (via `__COMMIT_SHA__`), fetches the waiting build's commit from `build-info.json`, and persists "stay on current build" dismissals to localStorage.
 - `component/SettingsWindow.jsx` — the standard Settings window, the same in every app: tabs down the left, the chosen tab's settings on the right; a centred `ChamferFrame` window on desktop and iPad, full screen with a slim icon column on a phone. Also exports the pieces a tab is built from (`SettingsSection`, `SettingsRow`, `SettingsNote`, `Seg`, `Switch`, `Reveal`, `TabIcon`). Styles: `.cbs-*` in `brand.css` — see "Adding the Settings window" below.
 - `component/Changelog.jsx` — the standard changelog display (current version always expanded, past versions collapsed behind one toggle). Pure presentational, driven entirely by a `CHANGELOG` array prop — see "Adding the standard changelog" below.
-- `static/css/brand.css` — design tokens (CSS vars) + utility classes, served via `vite-plugin-static-copy`.
+- `component/Select.jsx` / `component/DatePicker.jsx` — the brand dropdown and date field + calendar, in place of the browser's `<select>` and `<input type="date">` (same value contracts). Styles `.cbsel-*` / `.cbdp-*` in `brand.css`.
+- `component/AccentSwatches.jsx` / `component/FontPicker.jsx` / `component/SizeSlider.jsx` — the shared Settings controls for accent colour (5 choices, `ACCENTS`), UI font (5 choices, `FONTS`, `fontCss(id)`) and the fine text-size slider.
+- `component/DrawnLoader.jsx` — the drawn loader (logbook `book`, `sync`, `docscan`, `copy`) with step tags, in the style of Super App's own loaders.
+- `component/motion.js` — `motionOff()`, `motionMs()` (the live `--cb-dur`, 0 when off) and `useExit(open)` (keeps something mounted for its 1x exit animation).
+- `static/css/brand.css` — design tokens (CSS vars) + utility classes + the shared component styles, served via `vite-plugin-static-copy`.
+- `static/css/motion.css` — the one speed (`--cb-dur`), eases, shared movements (`cb-pop-in`, `cb-drop-in`, `cb-sheet-up`, ...) and the animations-off switch. Link it right after `brand.css`.
 - `static/logo/logo-mark.svg` / `logo-mark-light.svg` — logo mark, served via `vite-plugin-static-copy`.
 - `static/icons-template/*.template` — wordmark-templated source SVGs for app icon generation (`{{LINE1}}` / `{{LINE2}}` placeholders).
 - `changelog-template/changelog.js.template` — starter file for a new app's own `src/changelog.js` (see below).
@@ -50,13 +55,19 @@ Fonts and rasterized icons are NOT shared static files — each app's font list 
      viteStaticCopy({
        targets: [
          { src: 'brand-kit/static/css/brand.css', dest: 'brand' },
+         { src: 'brand-kit/static/css/motion.css', dest: 'brand' },
          { src: 'brand-kit/static/logo/logo-mark.svg', dest: 'brand' },
          { src: 'brand-kit/static/logo/logo-mark-light.svg', dest: 'brand' },
        ],
      }),
    ],
    ```
-5. `import BrandBanner from '@brand/BrandBanner'`
+5. Link both stylesheets in `index.html`, motion after brand:
+   ```html
+   <link rel="stylesheet" href="/brand/brand.css" />
+   <link rel="stylesheet" href="/brand/motion.css" />
+   ```
+   `import BrandBanner from '@brand/BrandBanner'`
 6. Add npm scripts:
    ```json
    "brand:fonts": "node brand-kit/scripts/download-fonts.mjs",
@@ -103,7 +114,7 @@ Requires `vite-plugin-pwa` already configured with `registerType: 'prompt'` (`ma
    ```css
    :root { --cb-update-accent: var(--your-app-accent-var); }
    ```
-   Apps without customizable theming need no override — `--cb-update-accent` defaults to `--cb-mint` from `brand.css`.
+   Apps without customizable theming need no override — `--cb-update-accent` defaults to `--cb-accent` from `brand.css`.
 8. For a Settings screen "App Update" section (recommended, but not part of the shared component since every app's Settings UI is structured differently), read `update.current.version`, `update.needRefresh`, `update.checkingUpdate`, `update.updateChecked`, `update.checkForUpdate`, and `update.updateServiceWorker` to build a CHECK FOR UPDATES / UPDATE NOW control and a persistent dot badge on the settings icon while `update.needRefresh` is true.
 
 ## Adding the window frame
@@ -175,6 +186,15 @@ Every ClaudeBorne app keeps its own release notes, but presents them the same wa
 3. `anim` follows the app's own Animation setting: `style` is `slide`, `rise` or `cascade`, `ms` its speed (0 = off). `footer` replaces "Changes save as you go" at the bottom right (e.g. a RESTORE DEFAULTS button). Tab icons: `general`, `palette`, `views`, `nav`, `tools`, `about`, `user`, `logbook`.
 4. Rows: `wide` lets the control drop under the name when the pane is narrow; `full` always puts it under (tables, the changelog, a row of buttons). Text boxes and lists take the `cbs-input` / `cbs-select` classes, buttons `cbs-btn` (`primary`, `danger`), a read-only value `cbs-value`.
 5. Re-theme through the `--cbs-*` variables on `.cbs, .cbs-scrim` (e.g. `--cbs-acc` for a user-picked accent; `--cbs-top` for extra room above the phone header).
+
+## Design language: tokens, buttons, motion
+
+- **Accent.** Set `<html data-accent="gradient|emerald|gold|rose|violet">`; `brand.css` then gives `--cb-accent`, `--cb-accent-rgb` (for `rgba()`), `--cb-pri` (primary button face) and `--cb-pri-edge`, with deeper shades in light mode. The banner and splash (`.cb-banner`, `.cb-splash`) always keep the brand colours.
+- **Status and surfaces.** `--cb-ok`, `--cb-warn`, `--cb-danger`, `--cb-on-acc` (text on an accent fill), `--cb-scrim` (behind dialogs).
+- **Shadows.** `--cb-sh1` Raised (cards, buttons), `--cb-sh2` Floating (menus, tooltips, toasts), `--cb-sh3` Window (dialogs; `ChamferFrame` uses it).
+- **Buttons are keycaps.** `.cb-btn` (+ `--primary`, `--danger`, `.active` / `aria-pressed`), and inside Settings `.cbs-btn` (+ `primary`, `danger`): a solid face on a 2px edge (`--cb-edge`) that sinks when pressed. Not for tabs, switches or choice strips.
+- **Tick box.** `<input type="checkbox" className="cbchk">` (colour via `--cbchk`). Number boxes lose the browser's arrows; with a mouse, scroll bars are thin brand bars (phones and iPads keep the system's fading line).
+- **Motion** (`motion.css`). The app sets `--cb-dur` on `<html>` from its Animations setting (260ms normal, 600ms slow, 1100ms slower, 0ms off) and `<html data-reduce-motion="true">` when off — set it as early as possible, before the splash screen mounts. Open a dialog or window with `cb-pop-in` at 2x speed and the `--cb-spring` ease; every close is `cb-pop-out` / `cb-fade-out` / `cb-sheet-down` / `cb-drop-out` at exactly 1x (the unmount timer is 1x: `motionMs()`). Phone sheets come up with `cb-sheet-up` at 1.15x; menus `cb-drop-in` at 1x; content swaps `cb-slide` / `cb-rise` (cascade: 45ms a step, at most 24). With animations off, or the device's reduce-motion on, everything jumps to its end and loops stop.
 
 ## Editing the brand
 
