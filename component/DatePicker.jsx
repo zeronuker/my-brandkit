@@ -61,7 +61,15 @@ export default function DatePicker({ value = "", onChange, min, max, className =
 
   useLayoutEffect(() => {
     const el = popRef.current
-    if (el && pos) el.style.left = Math.max(8, Math.min(pos.left, innerWidth - 8 - el.offsetWidth)) + "px"
+    if (!el || !pos) return
+    el.style.left = Math.max(8, Math.min(pos.left, innerWidth - 8 - el.offsetWidth)) + "px"
+    // no room above or below (a phone held sideways): keep it on screen, scrolling inside if taller than the screen
+    const r = el.getBoundingClientRect()
+    if (r.top < 8 || r.bottom > innerHeight - 8) {
+      el.style.bottom = "auto"
+      el.style.top = Math.max(8, Math.min(r.top, innerHeight - 8 - r.height)) + "px"
+      if (r.height > innerHeight - 16) { el.style.maxHeight = innerHeight - 16 + "px"; el.style.overflowY = "auto" }
+    }
   }, [mounted, pos])
 
   // outside press closes (the month/year lists are portals of their own, so they count as inside);
@@ -87,8 +95,9 @@ export default function DatePicker({ value = "", onChange, min, max, className =
   const step = (n) => { const t = new Date(y, m + n, 1); setView({ y: t.getFullYear(), m: t.getMonth() }); }
   const setYear = (yy) => setView({ y: yy, m: monthOk(yy, m) ? m : MONTHS.findIndex((_, i) => monthOk(yy, i)) })
   const nowY = new Date().getFullYear()
-  const yFrom = min ? +min.slice(0, 4) : (max ? +max.slice(0, 4) : nowY) - 100
-  const yTo = max ? +max.slice(0, 4) : nowY + 10
+  const vY = value ? +value.slice(0, 4) : nowY // a saved date outside the usual range still shows its year
+  const yFrom = Math.min(vY, min ? +min.slice(0, 4) : (max ? +max.slice(0, 4) : nowY) - 100)
+  const yTo = Math.max(vY, max ? +max.slice(0, 4) : nowY + 10)
   const today = todayIso()
   const lead = (new Date(y, m, 1).getDay() + 6) % 7; // weeks start on Monday
 

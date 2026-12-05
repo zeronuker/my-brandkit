@@ -57,7 +57,7 @@ function ChangelogEntry({ entry, isCurrent = false }) {
       borderBottom: '1px solid var(--cb-line)',
       ...(isCurrent ? {
         background: 'color-mix(in srgb, var(--cb-update-accent) 6%, transparent)',
-        margin: '0 -18px',
+        margin: '0 -16px', // reaches the Settings pane edge on a phone (pane padding 16px); never past it
       } : {}),
     }}>
       <div style={{ display: 'flex', gap: 14, alignItems: 'baseline', marginBottom: 6 }}>

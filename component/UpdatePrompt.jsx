@@ -75,7 +75,7 @@ export default function UpdatePrompt({ ready, update, isBusy = false }) {
     <ChamferFrame className={'cbup' + (closing ? ' is-closing' : '')} role="status" aria-live="polite">
       <div className="cbup-head">
         <h2 className="cbup-title">Update available</h2>
-        {!firing && <span className="cbup-count">{remaining}s</span>}
+        {!firing && <span className="cbup-count" aria-hidden="true">{remaining}s</span>}
       </div>
 
       <p className="cbup-text">
