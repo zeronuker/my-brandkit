@@ -189,6 +189,9 @@ Every ClaudeBorne app keeps its own release notes, but presents them the same wa
 
 ## Design language: tokens, buttons, motion
 
+The full rules (what every screen must look like and how it moves, devices to check, checklist) are in
+[`DESIGN.md`](DESIGN.md). This section covers the wiring.
+
 - **Accent.** Set `<html data-accent="gradient|emerald|gold|rose|violet">`; `brand.css` then gives `--cb-accent`, `--cb-accent-rgb` (for `rgba()`), `--cb-pri` (primary button face) and `--cb-pri-edge`, with deeper shades in light mode. The banner and splash (`.cb-banner`, `.cb-splash`) always keep the brand colours.
 - **Status and surfaces.** `--cb-ok`, `--cb-warn`, `--cb-danger`, `--cb-on-acc` (text on an accent fill), `--cb-scrim` (behind dialogs).
 - **Shadows.** `--cb-sh1` Raised (cards, buttons), `--cb-sh2` Floating (menus, tooltips, toasts), `--cb-sh3` Window (dialogs; `ChamferFrame` uses it).
