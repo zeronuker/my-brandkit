@@ -12,7 +12,7 @@ Shared ClaudeBorne brand assets + generator tooling, consumed by each app as a g
 - `component/Changelog.jsx` — the standard changelog display (current version always expanded, past versions collapsed behind one toggle). Pure presentational, driven entirely by a `CHANGELOG` array prop — see "Adding the standard changelog" below.
 - `component/Select.jsx` / `component/DatePicker.jsx` — the brand dropdown and date field + calendar, in place of the browser's `<select>` and `<input type="date">` (same value contracts). Styles `.cbsel-*` / `.cbdp-*` in `brand.css`.
 - `component/AccentSwatches.jsx` / `component/FontPicker.jsx` / `component/SizeSlider.jsx` — the shared Settings controls for accent colour (5 choices, `ACCENTS`), UI font (5 choices, `FONTS`, `fontCss(id)`) and the fine text-size slider.
-- `component/DrawnLoader.jsx` — the drawn loader (logbook `book`, `sync`, `docscan`, `copy`) with step tags, in the style of Super App's own loaders.
+- `component/DrawnLoader.jsx` — the drawn loader (logbook `book`, `sync`, `docscan`, `copy`, map `route`) with step tags, in the style of Super App's own loaders.
 - `component/motion.js` — `motionOff()`, `motionMs()` (the live `--cb-dur`, 0 when off) and `useExit(open)` (keeps something mounted for its 1x exit animation).
 - `static/css/brand.css` — design tokens (CSS vars) + utility classes + the shared component styles, served via `vite-plugin-static-copy`.
 - `static/css/motion.css` — the one speed (`--cb-dur`), eases, shared movements (`cb-pop-in`, `cb-drop-in`, `cb-sheet-up`, ...) and the animations-off switch. Link it right after `brand.css`.
