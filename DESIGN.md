@@ -105,7 +105,7 @@ banner and splash always keep the fixed brand gradient whatever the accent.
 - **Empty state**: gradient-stroke icon, Tourney gradient headline, one Inter hint line.
 - **Hidable title bar**: the logo in the banner is a button (`BrandBanner onLogoTap`); tapping it hides the whole
   title bar and a `TitleBarPill` (the logo mark in a small 4px box, top centre, fades in 1x) brings it back. If a
-  bar of the app's own sits at the top (Super App's tool bar), the pill goes inside it (`inline`) so it covers nothing.
+  bar of the app's own sits at the top (Super App's tool bar, eDoc's toolbar row), the pill goes inside it (`inline`) so it covers nothing.
   The app owns the state (`useTitleBarHidden(key)`, kept on the device, not in synced settings) and keeps the
   status-bar strip when hidden. Super App's Settings gear stays in the bar, so Settings is logo, then gear.
 
