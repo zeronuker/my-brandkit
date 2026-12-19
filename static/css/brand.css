@@ -264,21 +264,8 @@
   .cb-banner-wordmark { width: 160px !important; height: 20px !important; }
 }
 
-/* A title bar that collapses: put the bar's content in .cb-bar-collapse > .cb-bar-collapse-inner and set
-   data-hidden="true" to collapse it (1x; the page glides up with it). Hidden content can't be tabbed to. */
-.cb-bar-collapse { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--cb-dur) var(--cb-ease); }
-.cb-bar-collapse > .cb-bar-collapse-inner { min-height: 0; overflow: hidden; }
-.cb-bar-collapse[data-hidden="true"] { grid-template-rows: 0fr; transition: grid-template-rows var(--cb-dur) var(--cb-ease-in); }
-.cb-bar-collapse[data-hidden="true"] > .cb-bar-collapse-inner { visibility: hidden; transition: visibility 0s linear var(--cb-dur); }
-
 /* The logo as a button (BrandBanner onLogoTap) and the pill that brings a hidden title bar back (TitleBarPill). */
 .cb-banner-mark { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; display: flex; flex-shrink: 0; }
-/* Always mounted when floating (TitleBarPill shown={false}): it fades with the bar's collapse, 1x. */
-.cb-titlebar-pill:not(.cb-titlebar-pill--inline) { transition: opacity var(--cb-dur) var(--cb-ease); }
-.cb-titlebar-pill.is-off {
-  opacity: 0; visibility: hidden;
-  transition: opacity var(--cb-dur) var(--cb-ease-in), visibility 0s linear var(--cb-dur);
-}
 .cb-titlebar-pill.cb-titlebar-pill--inline { position: static; translate: none; flex-shrink: 0; }
 .cb-titlebar-pill .cb-banner-bigc { font-size: 27px !important; } /* beats the phone rule above */
 .cb-banner-mark:focus-visible, .cb-titlebar-pill:focus-visible { outline: 2px solid var(--cb-mint); outline-offset: 2px; }
