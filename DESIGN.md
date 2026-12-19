@@ -99,9 +99,10 @@ banner and splash always keep the fixed brand gradient whatever the accent.
   rail).
 - **Menus / popovers**: surface-2, 1px line-2, 4px, `--cb-sh2`, mono items, accent hover.
 - **Toasts**: the LiveAlert pill. **Banners**: tinted bar with a 2px status edge.
-- **Loaders**: eLogbook `DrawnLoader art="book"` (loading) and `"sync"` (moving data); eDoc `"docscan"` (opening
-  a PDF) and `"copy"` (copy / move / upload); Super App keeps its own drawn loaders (`SatLoader`,
-  `RadarSweepLoader`, `ScanViewfinderLoader`, `OfpRouteArt`, `TabLoading`), all in the accent colour.
+- **Loaders**: eLogbook `DrawnLoader art="book"` (loading), `"sync"` (moving data only) and `"route"` (the map
+  loading before take-off); eDoc `"docscan"` (opening a PDF) and `"copy"` (copy / move / upload); Super App keeps
+  its own drawn loaders (`SatLoader`, `RadarSweepLoader`, `ScanViewfinderLoader`, `OfpRouteArt`, `TabLoading`),
+  all in the accent colour. Small busy icons spin with `cb-spin` at the app's speed, like the status chip.
 - **Empty state**: gradient-stroke icon, Tourney gradient headline, one Inter hint line.
 - **Hidable title bar**: the logo in the banner is a button (`BrandBanner onLogoTap`); tapping it hides the whole
   title bar and a `TitleBarPill` (the logo mark in a small 4px box, top centre, fades in 1x) brings it back. If a

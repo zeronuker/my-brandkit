@@ -676,6 +676,10 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
 @keyframes cbld-draw { 0% { stroke-dashoffset: 1; } 85%, 100% { stroke-dashoffset: 0; } }
 @keyframes cbld-along { 0% { offset-distance: 0%; } 85%, 100% { offset-distance: 100%; } }
 @keyframes cbld-scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(var(--h, 60px)); } }
+/* 'route': a map square lights up ahead of the aircraft and fades behind it (2.1 s, the cbld-fly rhythm). --o is its
+   random brightness. Still (all softly lit) when animations are off. */
+.cbld-tile { stroke: none; fill: color-mix(in srgb, var(--cb-accent) 18%, transparent); animation: cbld-tile 2.1s linear infinite; }
+@keyframes cbld-tile { 0% { opacity: 0; } 12%, 50% { opacity: var(--o, 1); } 80%, 100% { opacity: 0; } }
 
 /* ---- Update prompt (component/UpdatePrompt.jsx) -------------------------
    A small framed card in the bottom-right corner that never blocks the page; a sheet along the bottom on a phone. */
