@@ -5,6 +5,7 @@ Shared ClaudeBorne brand assets + generator tooling, consumed by each app as a g
 ## What's in here
 
 - `component/BrandBanner.jsx` — pure presentational React component, imported via Vite `resolve.alias`.
+- `component/TitleBarPill.jsx` / `component/useTitleBarHidden.js` — hide the app's title bar: `BrandBanner` takes an optional `onLogoTap` (logo becomes a button), the hook keeps the hidden flag on the device (`useTitleBarHidden(storageKey)`), and the pill (top centre) shows the bar again. Styles `.cb-banner-mark` / `.cb-titlebar-pill` in `brand.css`.
 - `component/UpdatePrompt.jsx` — the standard "update available" modal (select current vs. latest build, update now or stay put). Pure presentational, themed via the `--cb-update-*` CSS var contract (see below) — pair with `useUpdate`.
 - `component/ChamferFrame.jsx` — the standard window frame: a double line with cut corners, for modals, popups and cards. Pure presentational; its `.cf-*` styles live in `brand.css` (see "Adding the window frame" below).
 - `component/useUpdate.js` — the hook backing `UpdatePrompt`: tracks the running build's own commit (via `__COMMIT_SHA__`), fetches the waiting build's commit from `build-info.json`, and persists "stay on current build" dismissals to localStorage.

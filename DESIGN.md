@@ -103,6 +103,10 @@ banner and splash always keep the fixed brand gradient whatever the accent.
   a PDF) and `"copy"` (copy / move / upload); Super App keeps its own drawn loaders (`SatLoader`,
   `RadarSweepLoader`, `ScanViewfinderLoader`, `OfpRouteArt`, `TabLoading`), all in the accent colour.
 - **Empty state**: gradient-stroke icon, Tourney gradient headline, one Inter hint line.
+- **Hidable title bar**: the logo in the banner is a button (`BrandBanner onLogoTap`); tapping it hides the whole
+  title bar and a `TitleBarPill` (the logo mark in a small 4px box, top centre, fades in 1x) brings it back.
+  The app owns the state (`useTitleBarHidden(key)`, kept on the device, not in synced settings) and keeps the
+  status-bar strip when hidden. Super App's Settings gear stays in the bar, so Settings is logo, then gear.
 
 ## 6. Windows, dialogs, sheets, menus, toasts, overlays
 
