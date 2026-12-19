@@ -1,28 +1,6 @@
 const MINT = 'var(--cb-mint)'
 
-// The logo: chamfered frame with the big outlined C. Banner uses it at 64, the "show title bar" pill smaller.
-export function BrandMark({ size = 64 }) {
-  return (
-    <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: size, height: size, flexShrink: 0 }}>
-      <svg width={size} height={size} viewBox="0 0 512 512" style={{ position: 'absolute', top: 0, left: 0 }}>
-        <polyline points="50,334 50,86 86,50 426,50 462,86 462,426 426,462 178,462" fill="none" stroke={MINT} strokeWidth="10" strokeLinejoin="miter" />
-        <polyline points="66,330 66,102 102,66 410,66 446,102 446,410 410,446 190,446" fill="none" stroke={MINT} strokeWidth="6" strokeLinejoin="miter" />
-      </svg>
-      <div className="cb-banner-bigc" style={{
-        position: 'relative',
-        fontFamily: "'Tourney', sans-serif",
-        fontWeight: 900,
-        fontSize: size * 58 / 64,
-        lineHeight: 1,
-        color: 'transparent',
-        WebkitTextStroke: `2px ${MINT}`,
-      }}>C</div>
-    </div>
-  )
-}
-
-// onLogoTap (optional): makes the logo a button, used by apps that let the title bar be hidden.
-export default function BrandBanner({ subtitle = 'PILOT UTILITY SUITE', onLogoTap }) {
+export default function BrandBanner({ subtitle = 'PILOT UTILITY SUITE' }) {
   return (
     <div className="cb-banner" style={{
       position: 'relative',
@@ -32,11 +10,21 @@ export default function BrandBanner({ subtitle = 'PILOT UTILITY SUITE', onLogoTa
       padding: '1px 20px',
       flexShrink: 0,
     }}>
-      {onLogoTap ? (
-        <button type="button" className="cb-banner-mark" aria-label="Hide title bar" onClick={onLogoTap}>
-          <BrandMark />
-        </button>
-      ) : <BrandMark />}
+      <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', width: 64, height: 64, flexShrink: 0 }}>
+        <svg width="64" height="64" viewBox="0 0 512 512" style={{ position: 'absolute', top: 0, left: 0 }}>
+          <polyline points="50,334 50,86 86,50 426,50 462,86 462,426 426,462 178,462" fill="none" stroke={MINT} strokeWidth="10" strokeLinejoin="miter" />
+          <polyline points="66,330 66,102 102,66 410,66 446,102 446,410 410,446 190,446" fill="none" stroke={MINT} strokeWidth="6" strokeLinejoin="miter" />
+        </svg>
+        <div className="cb-banner-bigc" style={{
+          position: 'relative',
+          fontFamily: "'Tourney', sans-serif",
+          fontWeight: 900,
+          fontSize: 58,
+          lineHeight: 1,
+          color: 'transparent',
+          WebkitTextStroke: `2px ${MINT}`,
+        }}>C</div>
+      </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 1, alignItems: 'center' }}>
         <svg className="cb-banner-wordmark" width="242" height="30" viewBox="0 0 560 70" xmlns="http://www.w3.org/2000/svg">
