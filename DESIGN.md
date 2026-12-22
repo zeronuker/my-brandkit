@@ -175,6 +175,11 @@ checks before going live.
 4. Checked at the section 9 sizes; `check:fit` where the app has it.
 5. No class, id, `data-*` or `aria-*` renamed; exports untouched; saved settings still load.
 6. If the change needs something the kit doesn't have, add it to the kit (below) rather than one app.
+7. `npm run check:brand` passes (hand-typed colours and fonts, native dropdowns and date fields, in new or
+   changed lines). A colour that is meant to be fixed gets `brand-ok` on its line.
+
+Report the result before calling the change done: a short table, pass / fail / not tested, for each line above,
+and for animations each thing that appears or closes, with how it enters, exits and behaves with animations off.
 
 ## 11. Changing the kit
 
