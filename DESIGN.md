@@ -51,7 +51,8 @@ App aliases point at these and stay in use inside each app: eDoc `--ed-*`, eLogb
 `--fs` text size), Super App `--cp-*` (`--cp-acc`, `--cp-acc-rgb`, `--cp-bg*`, `--cp-border*`, …).
 
 Allowed fixed colours (they carry meaning): Super App weather / severity / role colours (`metarSeverity.js`,
-`getRoleStyle`, flight category, SIGMET hazards), map colours, the CVR bookmark panel (always dark, it runs on
+`getRoleStyle`, flight category, SIGMET hazards), its two Roster duty colours that no token covers (simulator
+`--cp-duty-sim`, ground duty `--cp-duty-ground`), map colours, the CVR bookmark panel (always dark, it runs on
 another site), eLogbook's Year in Review story (always dark), the camera view of the QR scanner, exports. The
 banner and splash always keep the fixed brand gradient whatever the accent.
 
