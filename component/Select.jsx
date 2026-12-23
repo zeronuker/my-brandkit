@@ -6,7 +6,7 @@ import { useExit } from './motion.js'
 // `options` is [{ value, label, style? }]; onChange gets the chosen option's value as-is (a number stays a number).
 // The button takes className/style like the <select> it replaces (e.g. className="cbs-select" in Settings);
 // the list opens in a portal so a scrolling window can't clip it. `style` on an option styles its row
-// (e.g. each font shown in itself).
+// (e.g. each font shown in itself). `{ heading: 'Text' }` in the list is a group title: shown, never picked.
 export default function Select({ value, onChange, options, disabled, className = '', style, id, ...rest }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -16,7 +16,9 @@ export default function Select({ value, onChange, options, disabled, className =
   const typed = useRef({ s: '', t: 0 })
   const { mounted, closing } = useExit(open)
   const listId = useId()
-  const sel = options.findIndex(o => o.value === value)
+  const sel = options.findIndex(o => !o.heading && o.value === value)
+  const can = options.flatMap((o, i) => (o.heading ? [] : [i])) // the rows that can be picked
+  const move = step => setActive(a => can[(can.indexOf(a) + step + can.length) % can.length])
 
   const openList = () => {
     const r = btnRef.current.getBoundingClientRect()
@@ -29,10 +31,11 @@ export default function Select({ value, onChange, options, disabled, className =
       maxHeight: Math.max(120, Math.min(260, (up ? r.top : below) - 12)),
       fontFamily: cs.fontFamily, fontSize: cs.fontSize, letterSpacing: cs.letterSpacing,
     })
-    setActive(Math.max(sel, 0))
+    setActive(sel > -1 ? sel : can[0] ?? 0)
     setOpen(true)
   }
   const pick = (i) => {
+    if (!options[i] || options[i].heading) return
     onChange?.(options[i].value)
     setOpen(false)
     btnRef.current.focus()
@@ -72,10 +75,10 @@ export default function Select({ value, onChange, options, disabled, className =
     } else if (k === 'ArrowDown' || k === 'ArrowUp') {
       e.preventDefault()
       if (!open) openList()
-      else setActive(a => (a + (k === 'ArrowDown' ? 1 : -1) + options.length) % options.length)
+      else move(k === 'ArrowDown' ? 1 : -1)
     } else if ((k === 'Home' || k === 'End') && open) {
       e.preventDefault()
-      setActive(k === 'Home' ? 0 : options.length - 1)
+      setActive(k === 'Home' ? can[0] : can[can.length - 1])
     } else if (k === 'Enter' || k === ' ') {
       e.preventDefault()
       if (open) pick(active); else openList()
@@ -83,7 +86,7 @@ export default function Select({ value, onChange, options, disabled, className =
       const t = typed.current // type-to-jump: letters typed within 600ms build one prefix
       t.s = (Date.now() - t.t > 600 ? '' : t.s) + k.toLowerCase()
       t.t = Date.now()
-      const i = options.findIndex(o => String(o.label).toLowerCase().startsWith(t.s))
+      const i = options.findIndex(o => !o.heading && String(o.label).toLowerCase().startsWith(t.s))
       if (i > -1) { if (open) setActive(i); else onChange?.(options[i].value) }
     }
   }
@@ -110,14 +113,16 @@ export default function Select({ value, onChange, options, disabled, className =
           onClick={e => e.stopPropagation()}
           onPointerDown={e => e.stopPropagation()}
         >
-          {options.map((o, i) => (
+          {options.map((o, i) => (o.heading ? (
+            <li key={`h-${o.heading}`} role="presentation" className="cbsel-head">{o.heading}</li>
+          ) : (
             <li
               key={String(o.value)} id={`${listId}-${i}`} role="option" style={o.style}
               aria-selected={i === sel} className={i === active ? 'act' : undefined}
               onMouseMove={() => active !== i && setActive(i)}
               onClick={() => pick(i)}
             >{o.label}</li>
-          ))}
+          )))}
         </ul>,
         document.body
       )}

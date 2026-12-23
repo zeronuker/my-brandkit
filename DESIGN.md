@@ -91,7 +91,8 @@ banner and splash always keep the fixed brand gradient whatever the accent.
 - **Inputs**: surface-2 face, 1px line-2 border, 4px, accent border on focus.
 - **Dropdown**: `@brand/Select` `{ value, onChange, options: [{ value, label }] }`. Values match with `===`
   (keep numbers numbers). No disabled options: leave unavailable ones out, and force the value to one that is
-  shown.
+  shown. `{ heading: 'Text' }` adds a bold group title with a rule after it; the
+  rows under it are indented (give a row outside the group `style: { paddingLeft: 10 }`).
 - **Date**: `@brand/DatePicker`, value and onChange use `"YYYY-MM-DD"` (or `""`); typing is dd/mm/yyyy.
 - **Tick box**: `<input type="checkbox" className="cbchk">`, colour via `--cbchk`.
 - **Switch / segmented / rows in Settings**: `Switch`, `Seg`, `SettingsRow`, `SettingsSection`, `Reveal` from
