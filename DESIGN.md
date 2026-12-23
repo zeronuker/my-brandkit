@@ -180,8 +180,12 @@ checks before going live.
 7. `npm run check:brand` passes (hand-typed colours and fonts, native dropdowns and date fields, in new or
    changed lines). A colour that is meant to be fixed gets `brand-ok` on its line.
 
-Report the result before calling the change done: a short table, pass / fail / not tested, for each line above,
-and for animations each thing that appears or closes, with how it enters, exits and behaves with animations off.
+**Build to lines 1, 2, 5 and 6 every time. Run the full test only when the user asks** ("run the full test"):
+browser checks, screenshots, device sizes, dark and light, `check:fit`, and the report. Without being asked, run
+only `npm run check:brand` (it takes a second), then say in one line that the full test was not run.
+
+The full test report is a short table, pass / fail / not tested, for each line above, and for animations each
+thing that appears or closes, with how it enters, exits and behaves with animations off.
 
 ## 11. Changing the kit
 
