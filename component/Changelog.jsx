@@ -40,7 +40,7 @@ export default function Changelog({ changelog }) {
             cursor: 'pointer', textAlign: 'left',
           }}
         >
-          <span>{showHistory ? '▲' : '▼'}</span>
+          <span aria-hidden="true" style={{ display: 'inline-block', transform: showHistory ? 'rotate(90deg)' : 'none', transition: 'transform var(--cb-dur) var(--cb-ease)' }}>{'\u25B6\uFE0E'}</span>
           <span>{showHistory ? 'Hide' : 'Show'} previous versions ({past.length})</span>
         </button>
       )}

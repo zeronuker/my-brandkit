@@ -98,6 +98,8 @@ banner and splash always keep the fixed brand gradient whatever the accent.
   `@brand/SettingsWindow`. A row with three or more choices is `wide`.
 - **Tabs**: a highlight that glides to the active tab (Super App `useGlide`, eLogbook `MainTabs`, the Settings
   rail).
+- **Open / close arrow**: a section that unfolds shows ▶ closed, turning to ▼ open (1x, instant with animations
+  off). Menus and pick-lists keep ▾; reorder buttons keep ▲▼.
 - **Menus / popovers**: surface-2, 1px line-2, 4px, `--cb-sh2`, mono items, accent hover.
 - **Toasts**: the LiveAlert pill. **Banners**: tinted bar with a 2px status edge.
 - **Loaders**: eLogbook `DrawnLoader art="book"` (loading), `"sync"` (moving data only) and `"route"` (the map
