@@ -104,7 +104,7 @@
 
   /* Accents shift deeper so they hold contrast on white.
      --cb-grad regenerates automatically because it references these. */
-  --cb-mint:   #1CC2A3;
+  --cb-mint:   #0A7D68; /* reads as text on white */
   --cb-blue:   #1F76E8;
   --cb-violet: #4554DA;
   --cb-grad-brand: linear-gradient(135deg, #1CC2A3 0%, #1F76E8 55%, #4554DA 100%);
@@ -126,7 +126,7 @@
   --cb-ok:     #16a34a;
   --cb-warn:   #b7791f;
   --cb-danger: #d33a4c;
-  --cb-accent-rgb: 28, 194, 163;
+  --cb-accent-rgb: 10, 125, 104;
   --cb-on-acc: #ffffff;
   --cb-sh1: 0 1px 2px rgba(10,16,32,0.08), 0 4px 14px rgba(10,16,32,0.08);
   --cb-sh2: 0 8px 24px rgba(10,16,32,0.16);
@@ -144,7 +144,7 @@
     --cb-surface-1: #ffffff;
     --cb-surface-2: #ebeef7;
     --cb-surface-3: #dfe3f0;
-    --cb-mint:   #1CC2A3;
+    --cb-mint:   #0A7D68; /* reads as text on white */
     --cb-blue:   #1F76E8;
     --cb-violet: #4554DA;
     --cb-grad-brand: linear-gradient(135deg, #1CC2A3 0%, #1F76E8 55%, #4554DA 100%);
@@ -158,7 +158,7 @@
     --cb-ok:     #16a34a;
     --cb-warn:   #b7791f;
     --cb-danger: #d33a4c;
-    --cb-accent-rgb: 28, 194, 163;
+    --cb-accent-rgb: 10, 125, 104;
     --cb-on-acc: #ffffff;
     --cb-sh1: 0 1px 2px rgba(10,16,32,0.08), 0 4px 14px rgba(10,16,32,0.08);
     --cb-sh2: 0 8px 24px rgba(10,16,32,0.16);

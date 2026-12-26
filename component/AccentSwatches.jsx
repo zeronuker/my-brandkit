@@ -2,7 +2,7 @@
 // `value` / onChange use the ids below (the app keeps its own saved name for the setting).
 // `dark` / `light` are what each swatch shows; light mode uses the deeper shades, like the accent itself.
 export const ACCENTS = [
-  { id: 'gradient', name: 'ClaudeBorne', dark: 'linear-gradient(135deg, #3FE0C5, #3B8DFF 55%, #5B6BFF)', light: 'linear-gradient(135deg, #1CC2A3, #1F76E8 55%, #4554DA)' },
+  { id: 'gradient', name: 'ClaudeBorne', dark: 'linear-gradient(135deg, #3FE0C5, #3B8DFF 55%, #5B6BFF)', light: 'linear-gradient(135deg, #0A7D68, #1F76E8 55%, #4554DA)' },
   { id: 'emerald', name: 'Emerald', dark: '#10d983', light: '#007d48' },
   { id: 'gold', name: 'Gold', dark: '#eab308', light: '#8c6a00' },
   { id: 'rose', name: 'Rose', dark: '#f43f5e', light: '#e10027' },

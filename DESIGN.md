@@ -45,7 +45,7 @@ Set by `brand.css`. Light mode (`<html data-theme="light">`) swaps every value; 
 | `--cb-scrim` | behind dialogs |
 
 Light mode uses the deeper accent shades (emerald `#007d48`, gold `#8c6a00`, rose `#e10027`, violet `#7e22ce`,
-gradient `#1CC2A3 → #1F76E8 → #4554DA`).
+gradient `#0A7D68 → #1F76E8 → #4554DA`; the banner, splash and logo keep `#1CC2A3`).
 
 App aliases point at these and stay in use inside each app: eDoc `--ed-*`, eLogbook `--elb-*` (and its
 `--fs` text size), Super App `--cp-*` (`--cp-acc`, `--cp-acc-rgb`, `--cp-bg*`, `--cp-border*`, …).
