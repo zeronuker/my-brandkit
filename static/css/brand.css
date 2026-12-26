@@ -447,6 +447,9 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
   .cbs-row.wide .cbs-row-c > * { width: 100%; }
   .cbs-row.wide .cbs-seg { display: flex; }
   .cbs-row.wide .cbs-seg button { flex: 1; padding-inline: 4px; }
+  /* A long value (version and build) drops under its label rather than over it. */
+  .cbs-row:has(.cbs-value) { flex-wrap: wrap; }
+  .cbs-row:has(.cbs-value) > .cbs-row-c { margin-left: auto; }
 }
 
 /* controls */

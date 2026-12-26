@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useExit } from './motion.js'
 
 /**
  * Renders a `CHANGELOG` array (see changelog-template/changelog.js.template)
@@ -21,6 +22,7 @@ import { useState } from 'react'
  */
 export default function Changelog({ changelog }) {
   const [showHistory, setShowHistory] = useState(false)
+  const history = useExit(showHistory) // kept while it fades out
   const current = changelog.find((e) => e.current) ?? changelog[changelog.length - 1]
   const past = changelog.filter((e) => e !== current).slice().reverse()
 
@@ -45,7 +47,11 @@ export default function Changelog({ changelog }) {
         </button>
       )}
 
-      {showHistory && past.map((entry) => <ChangelogEntry key={entry.v} entry={entry} />)}
+      {history.mounted && (
+        <div style={{ animation: history.closing ? 'cb-fade-out var(--cb-dur) var(--cb-ease-in) forwards' : 'cb-fade-in var(--cb-dur) var(--cb-ease)' }}>
+          {past.map((entry) => <ChangelogEntry key={entry.v} entry={entry} />)}
+        </div>
+      )}
     </div>
   )
 }
@@ -94,23 +100,24 @@ function ChangelogEntry({ entry, isCurrent = false }) {
   )
 }
 
+// Theme tokens, so each badge stays readable in light and dark.
 const TAG_COLORS = {
-  NEW: { color: '#4fc77a', border: '#1b6b2f', bg: 'rgba(79,199,122,0.1)' },
-  IMP: { color: '#4fc3f7', border: '#1e5a7a', bg: 'rgba(79,195,247,0.1)' },
-  FIX: { color: '#f5c542', border: '#b8860b', bg: 'rgba(245,197,66,0.1)' },
-  DEP: { color: '#ff6b6b', border: '#a33',    bg: 'rgba(239,68,68,0.1)' },
+  NEW: 'var(--cb-mint)',
+  IMP: 'var(--cb-blue)',
+  FIX: 'var(--cb-warn)',
+  DEP: 'var(--cb-danger)',
 }
 
 function ChangelogNote({ note }) {
   const m = /^(NEW|IMP|FIX|DEP):\s*/.exec(note)
   if (!m) return note
-  const t = TAG_COLORS[m[1]]
+  const color = TAG_COLORS[m[1]]
   return (
     <>
       <span style={{
         display: 'inline-block', fontWeight: 700, fontSize: 10, letterSpacing: '0.08em',
-        padding: '0 5px', marginRight: 6, border: `1px solid ${t.border}`, borderRadius: 3,
-        lineHeight: 1.5, verticalAlign: 1, color: t.color, background: t.bg,
+        padding: '0 5px', marginRight: 6, border: `1px solid color-mix(in srgb, ${color} 45%, transparent)`, borderRadius: 'var(--cb-radius-sm)',
+        lineHeight: 1.5, verticalAlign: 1, color, background: `color-mix(in srgb, ${color} 10%, transparent)`,
       }}>
         {m[1]}
       </span>

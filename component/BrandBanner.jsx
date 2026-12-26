@@ -48,7 +48,7 @@ export default function BrandBanner({ subtitle = 'PILOT UTILITY SUITE' }) {
         </svg>
         <div style={{ width: '100%', height: 1, background: 'var(--cb-line-2)' }} />
         <div style={{
-          fontFamily: "'Chakra Petch', sans-serif",
+          fontFamily: "'Chakra Petch', var(--cb-font-mono)", // mono where an app doesn't bundle Chakra Petch
           fontWeight: 600,
           fontSize: 10,
           letterSpacing: '0.4em',
