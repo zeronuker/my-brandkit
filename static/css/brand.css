@@ -414,7 +414,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
   transition: transform calc(var(--cbs-dur, 260ms) * 2.2) var(--cb-spring), height var(--cbs-dur, 260ms) var(--cb-ease), width var(--cbs-dur, 260ms) var(--cb-ease); }
 .cbs-ind::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--cb-grad); }
 .cbs-tab { position: relative; z-index: 1; display: grid; grid-template-columns: 22px 1fr; column-gap: 11px; align-items: center; padding: 10px 12px; min-height: 52px;
-  background: transparent; border: 0; text-align: left; color: var(--cbs-ink-2); transition: background-color 150ms, color var(--cbs-dur, 260ms); }
+  background: transparent; border: 0; text-align: left; color: var(--cbs-ink-2); transition: background-color min(var(--cbs-dur, 150ms), 150ms), color var(--cbs-dur, 260ms); }
 .cbs-tab:not([aria-selected="true"]):hover { color: var(--cbs-ink); background: color-mix(in srgb, var(--cbs-sel) 55%, transparent); }
 .cbs-tab[aria-selected="true"] { color: var(--cbs-acc); }
 .cbs-tab .cbs-icon { grid-row: span 2; }
