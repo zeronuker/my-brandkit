@@ -161,7 +161,9 @@ user's style (Slide, Rise or Cascade, 45ms a step), enter only, 1x.
   new one comes from the right; back is the mirror). Rise sinks the old page and lifts the new one, 60px. Fade
   dissolves. All three fade with the movement, leave with `--cb-ease-in` and enter with `--cb-ease`.
 - **Animations styles:** the panel grows and shrinks in height, and its contents slide in from the side, lift into
-  place, or appear one after another (Cascade). A Cascade close fits inside one speed step.
+  place, or appear one after another (Cascade, 60ms a step, at most 24). A Cascade close runs bottom-up and fits
+  inside one speed step. An app opts in with `<html data-inner="slide|rise|cascade">` and uses `playInner` /
+  `showInner` / `hideInner` from `component/motion.js`; `Reveal` follows by itself.
 - **Windows and dialogs always pop up and out** (section 6). They take the Animations speed, never its style.
 - **The two settings are independent:** turning one off leaves the other running. The device's Reduce motion stops
   both. `data-reduce-motion` above zeroes every duration, so an adopting app must keep page transitions out of it.

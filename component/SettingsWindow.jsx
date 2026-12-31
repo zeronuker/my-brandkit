@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { playInner } from './motion'
 import ChamferFrame from './ChamferFrame.jsx'
 
 // The standard Settings window for every ClaudeBorne app: tabs down the left, the chosen tab's settings on the
@@ -206,6 +207,13 @@ export function Switch({ on, onChange, label, disabled }) {
 // Settings that only matter while another one is on: they fold away and back instead of popping.
 export function Reveal({ open, children }) {
   const ref = useRef(null)
+  const was = useRef(open)
   useEffect(() => { if (ref.current) ref.current.inert = !open }, [open])
+  // only on a change: a section that is already open when the tab arrives stays still
+  useLayoutEffect(() => {
+    if (was.current === open) return
+    was.current = open
+    playInner(ref.current?.firstChild, open)
+  }, [open])
   return <div ref={ref} className={'cbs-dep' + (open ? ' open' : '')} aria-hidden={!open}><div className="cbs-dep-in">{children}</div></div>
 }
