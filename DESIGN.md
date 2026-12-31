@@ -152,7 +152,7 @@ user's style (Slide, Rise or Cascade, 45ms a step), enter only, 1x.
 | Covers | Moving from one page to another | Things inside a page: opening a row, unfolding a section, and the like |
 | Has | Its own on/off and speed | Its own on/off and speed |
 | Styles | Slide (default), Rise, Fade. No Cascade. | Slide (default), Rise, Cascade |
-| Motion | The old page leaves, then the new one enters, 1x each | Opens and closes, 1x each |
+| Motion | The old page leaves, then the new one enters, 1x each | Closes in 1x. A block that grows opens first, then its contents arrive (about 1.5x) |
 
 - **A page move** is: main tabs, sub-tabs and views, changing month or period, tabs inside a window, splash to the
   first screen, and the sign-in screens. Opening a window is not a page move.
@@ -160,8 +160,10 @@ user's style (Slide, Rise or Cascade, 45ms a step), enter only, 1x.
 - **Page transition styles:** Slide moves the page a full page width (forward: the old one leaves to the left, the
   new one comes from the right; back is the mirror). Rise sinks the old page and lifts the new one, 60px. Fade
   dissolves. All three fade with the movement, leave with `--cb-ease-in` and enter with `--cb-ease`.
-- **Animations styles:** the panel grows and shrinks in height, and its contents slide in from the side, lift into
-  place, or appear one after another (Cascade, 60ms a step, at most 24). A Cascade close runs bottom-up and fits
+- **Animations styles:** the panel grows and shrinks in height, and its contents slide in from the side (120px),
+  lift into place (60px), or appear one after another (Cascade, 24px, 90ms a step, at most 24). The panel opens
+  in half a step and only then do the contents arrive (mark it `data-grows`), or the movement is out of sight.
+  Closing, the contents leave first. A Cascade close runs bottom-up and fits
   inside one speed step. An app opts in with `<html data-inner="slide|rise|cascade">` and uses `playInner` /
   `showInner` / `hideInner` from `component/motion.js`; `Reveal` follows by itself.
 - **Windows and dialogs always pop up and out** (section 6). They take the Animations speed, never its style.

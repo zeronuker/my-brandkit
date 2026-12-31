@@ -486,6 +486,9 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
 .cbs-dep { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--cbs-dur, 260ms) cubic-bezier(.4, 0, .2, 1), opacity var(--cbs-dur, 260ms); }
 .cbs-dep.open { grid-template-rows: 1fr; opacity: 1; }
 .cbs-dep-in { overflow: hidden; min-height: 0; }
+/* with playInner (DESIGN.md 7.1): opens before its contents arrive, shuts after they have left */
+html[data-inner] .cbs-dep { transition-duration: calc(var(--cbs-dur, 260ms) * .6); transition-delay: calc(var(--cbs-dur, 260ms) * .4); }
+html[data-inner] .cbs-dep.open { transition-duration: calc(var(--cbs-dur, 260ms) * .5); transition-delay: 0s; }
 
 /* changing tab: follows the app's own Animation setting */
 .cbs-anim-slide { animation: cb-slide var(--cbs-dur, 260ms) var(--cb-ease) both; }

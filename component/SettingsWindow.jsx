@@ -215,5 +215,5 @@ export function Reveal({ open, children }) {
     was.current = open
     playInner(ref.current?.firstChild, open)
   }, [open])
-  return <div ref={ref} className={'cbs-dep' + (open ? ' open' : '')} aria-hidden={!open}><div className="cbs-dep-in">{children}</div></div>
+  return <div ref={ref} className={'cbs-dep' + (open ? ' open' : '')} aria-hidden={!open}><div className="cbs-dep-in" data-grows="">{children}</div></div>
 }

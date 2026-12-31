@@ -34,10 +34,11 @@ export function useExit(open) {
 
 // In-page motion (DESIGN.md 7.1): what's inside an opening or closing block slides, rises or cascades.
 // An app opts in with <html data-inner="slide|rise|cascade">; without it nothing here moves.
-const AWAY = { slide: '-60px 0', rise: '0 36px', cascade: '0 14px' }
+const AWAY = { slide: '-120px 0', rise: '0 60px', cascade: '0 24px' }
 
 // The block itself is left alone (its height or width is the app's job): its children move, or, in
-// Cascade, its [data-step] parts one after another. `on` false only clears what an earlier close left;
+// Cascade, its [data-step] parts one after another. A block that grows is marked data-grows: it opens
+// first (in half a step) and only then do its contents arrive, or the movement happens out of sight. `on` false only clears what an earlier close left;
 // `times` stretches it where the app deliberately takes longer.
 export function playInner(box, open, on = true, times = 1) {
   const style = document.documentElement.dataset.inner
@@ -50,10 +51,13 @@ export function playInner(box, open, on = true, times = 1) {
   if (!ms) return
   const away = { opacity: 0, translate: AWAY[style] }
   const last = parts.length - 1
+  const grows = box.hasAttribute('data-grows')
+  const span = !open && grows ? ms * .6 : ms // closing: the contents have left before the block has shut
   parts.forEach((part, i) => part.animate(open ? [away, {}] : [{}, away], {
     // a cascade close runs bottom-up and fits inside one speed step
-    duration: cascade && !open ? ms / 2 : ms,
-    delay: !cascade ? 0 : open ? 60 + Math.min(i, 23) * 60 : (last - i) * ms / 2 / (last || 1),
+    duration: cascade && !open ? span / 2 : span,
+    delay: open ? (grows ? ms / 2 : 0) + (cascade ? Math.min(i, 23) * 90 : 0)
+      : cascade ? (last - i) * span / 2 / (last || 1) : 0,
     easing: open ? 'cubic-bezier(.22, 1, .36, 1)' : 'cubic-bezier(.4, 0, .2, 1)',
     fill: open ? 'backwards' : 'forwards',
   }))
