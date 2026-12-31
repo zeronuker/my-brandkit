@@ -183,7 +183,8 @@ Every ClaudeBorne app keeps its own release notes, but presents them the same wa
      )}
    </SettingsWindow>
    ```
-3. An app that follows DESIGN.md 7.1 passes `wrapPane={(tabId, pane) => ...}` and animates the tab change itself (old out, then new in, with Animations). `anim` follows the app's own Animation setting: `style` is `slide`, `rise` or `cascade`, `ms` its speed (0 = off). `footer` replaces "Changes save as you go" at the bottom right (e.g. a RESTORE DEFAULTS button). Tab icons: `general`, `palette`, `views`, `nav`, `tools`, `about`, `user`, `logbook`.
+3. An app that opens windows over this one and handles Escape itself (top window first) passes `escByApp`.
+4. An app that follows DESIGN.md 7.1 passes `wrapPane={(tabId, pane) => ...}` and animates the tab change itself (old out, then new in, with Animations). `anim` follows the app's own Animation setting: `style` is `slide`, `rise` or `cascade`, `ms` its speed (0 = off). `footer` replaces "Changes save as you go" at the bottom right (e.g. a RESTORE DEFAULTS button). Tab icons: `general`, `palette`, `views`, `nav`, `tools`, `about`, `user`, `logbook`.
 4. Rows: `wide` lets the control drop under the name when the pane is narrow; `full` always puts it under (tables, the changelog, a row of buttons). Text boxes and lists take the `cbs-input` / `cbs-select` classes, buttons `cbs-btn` (`primary`, `danger`), a read-only value `cbs-value`.
 5. Re-theme through the `--cbs-*` variables on `.cbs, .cbs-scrim` (e.g. `--cbs-acc` for a user-picked accent; `--cbs-top` for extra room above the phone header).
 

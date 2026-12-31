@@ -29,7 +29,7 @@ export function TabIcon({ name }) {
 
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export default function SettingsWindow({ appName, version, tabs, active, onTab, onClose, closing = false, anim = {}, wrapPane, footer, zIndex = 2000, children }) {
+export default function SettingsWindow({ appName, version, tabs, active, onTab, onClose, closing = false, anim = {}, wrapPane, escByApp = false, footer, zIndex = 2000, children }) {
   const frameRef = useRef(null)
   const railRef = useRef(null)
   const paneRef = useRef(null)
@@ -88,7 +88,8 @@ export default function SettingsWindow({ appName, version, tabs, active, onTab, 
   }, [])
 
   function onKeyDown(e) {
-    if (e.key === 'Escape') { e.stopPropagation(); onClose?.(); return }
+    // escByApp: the app closes its windows top first, so a window opened over this one gets Escape before it
+    if (e.key === 'Escape') { if (!escByApp) { e.stopPropagation(); onClose?.() } return }
     if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.closest?.('.cbs-rail')) {
       e.preventDefault()
       const i = (index(active) + (e.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length
