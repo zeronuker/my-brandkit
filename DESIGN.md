@@ -25,7 +25,7 @@ Other apps that use this kit (Eledger `my-ledger`, MXD Agent `my-mxdagent`) get 
 6. **Exports never change** with the theme: eDoc annotated copies, eLogbook `logbookPdf.js`, `routeMap*`,
    `MapExportModal` THEME, `mapBase.js`, Super App `briefingPdfRender.js`, `mapPicture.js`, wind / satellite /
    storm snapshots.
-7. **Everything that appears also animates** in and out (section 7), and stops when animations are off.
+7. **Everything that appears also animates** in and out (section 7), and stops when its setting is off.
 8. **Works on every device** in section 9: phone, iPad and desktop, portrait and landscape.
 9. **Saved settings are never lost.** A new setting gets a default; a changed one migrates old values to the
    same look.
@@ -134,12 +134,38 @@ All in `static/css/motion.css` (linked right after `brand.css`).
   `cb-rise`, `cb-ripple`; loops `cb-spin`, `cb-shimmer`, `cb-sweep`, `cb-blink`. They use the `translate` /
   `scale` properties, so they also work on elements already placed with `transform`.
 - Rules: dialog / window open = `cb-pop-in`, spring, **2x**; every close **1x**. Phone sheet up 1.15x, down 1x.
-  Menus drop 1x in and out. Content and tab swaps = the user's style: Slide, Rise or Cascade (45ms a step),
-  enter only, 1x. Press = spring; hover lift 1px on mouse devices only. Gliding highlights = spring, 2.2x.
-  Expand / collapse = 1x. Toast width 3.2x (its settle timer is derived from the same speed).
+  Menus drop 1x in and out. Content and tab swaps follow section 7.1. Press = spring; hover lift 1px on mouse
+  devices only. Gliding highlights = spring, 2.2x. Expand / collapse = 1x. Toast width 3.2x (its settle timer is
+  derived from the same speed).
 - Off switch: `<html data-reduce-motion="true">` (the app's Animations off) or the device's Reduce motion. Every
   duration becomes 0s (not `none`), so code waiting for `animationend` still hears it, and loops stop. Drawings
   must not move when off; JS-driven motion checks `motionOff()` / the app's duration helper.
+
+### 7.1 Page moves and in-page motion
+
+Motion is split into two settings. **eLogbook adopts this first.** eDoc and Super App adopt it later, each as its
+own piece of work. Until an app adopts it, it has one Animations setting, and its content and tab swaps are in the
+user's style (Slide, Rise or Cascade, 45ms a step), enter only, 1x.
+
+| | **Page transitions** | **Animations** |
+|---|---|---|
+| Covers | Moving from one page to another | Things inside a page: opening a row, unfolding a section, and the like |
+| Has | Its own on/off and speed | Its own on/off and speed |
+| Styles | Slide (default), Rise, Fade. No Cascade. | Slide (default), Rise, Cascade |
+| Motion | The old page leaves, then the new one enters, 1x each | Opens and closes, 1x each |
+
+- **A page move** is: main tabs, sub-tabs and views, changing month or period, tabs inside a window, splash to the
+  first screen, and the sign-in screens. Opening a window is not a page move.
+- **Page transition styles:** Slide moves the page a full page width (forward: the old one leaves to the left, the
+  new one comes from the right; back is the mirror). Rise sinks the old page and lifts the new one, 60px. Fade
+  dissolves. All three fade with the movement, leave with `--cb-ease-in` and enter with `--cb-ease`.
+- **Animations styles:** the panel grows and shrinks in height, and its contents slide in from the side, lift into
+  place, or appear one after another (Cascade). A Cascade close fits inside one speed step.
+- **Windows and dialogs always pop up and out** (section 6). They take the Animations speed, never its style.
+- **The two settings are independent:** turning one off leaves the other running. The device's Reduce motion stops
+  both. `data-reduce-motion` above zeroes every duration, so an adopting app must keep page transitions out of it.
+- **Saved choices carry over** (rule 9): on/off and speed start both settings. Slide or Rise starts both styles.
+  Cascade becomes Rise for Page transitions and stays Cascade for Animations.
 
 ## 8. Settings shared by all three apps
 
@@ -152,6 +178,7 @@ Same options, each app keeps its own saved names and storage:
 | Text size (`SizeSlider`) | `textSize` 0.85–1.3 | `fontSize` 12–18 px | `fontScale` 0.85–1.3 (old compact/normal/large/cockpit → 0.88/1/1.13/1.26) |
 | Font (`FontPicker`) | `fontType` | `fontType` (one-time move to JetBrains, `fontMigrated` + device flag `elb_font_migrated`) | `fontType` |
 | Animations on/off, style (slide/rise/cascade), speed | yes | yes (`stagger` = cascade) | yes |
+| Page transitions on/off, style (slide/rise/fade), speed (section 7.1) | later | yes | later |
 
 App extras stay: Super App card style and high contrast; eLogbook brightness and table spacing; eDoc reading
 tint.
