@@ -28,7 +28,7 @@ export function TabIcon({ name }) {
 
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
-export default function SettingsWindow({ appName, version, tabs, active, onTab, onClose, closing = false, anim = {}, footer, zIndex = 2000, children }) {
+export default function SettingsWindow({ appName, version, tabs, active, onTab, onClose, closing = false, anim = {}, wrapPane, footer, zIndex = 2000, children }) {
   const frameRef = useRef(null)
   const railRef = useRef(null)
   const paneRef = useRef(null)
@@ -49,6 +49,7 @@ export default function SettingsWindow({ appName, version, tabs, active, onTab, 
   const [playing, setPlaying] = useState(false)
   const first = useRef(true)
   useLayoutEffect(() => {
+    if (wrapPane) return undefined // the app moves the panes itself, and scrolls up when the new one arrives
     if (paneRef.current) paneRef.current.scrollTop = 0
     if (first.current) { first.current = false; return undefined }
     if (!ms) return undefined
@@ -103,6 +104,13 @@ export default function SettingsWindow({ appName, version, tabs, active, onTab, 
   }
 
   const label = version ? `${appName} · ${version}` : appName
+  const pane = (
+    <>
+      <h3 className="cbs-pane-title">{tab.label}</h3>
+      {tab.hint && <div className="cbs-pane-hint">{tab.hint}</div>}
+      {children}
+    </>
+  )
   return (
     <>
       <div className={'cbs-scrim' + (closing ? ' is-closing' : '')} style={{ zIndex, '--cbs-dur': `${ms}ms` }} onClick={onClose} />
@@ -127,11 +135,11 @@ export default function SettingsWindow({ appName, version, tabs, active, onTab, 
             ))}
           </nav>
           <div className="cbs-pane" ref={paneRef} role="tabpanel" id="cbs-panel" aria-labelledby={`cbs-tab-${tab.id}`}>
-            <div key={tab.id} className={'cbs-pane-in' + (playing ? ' cbs-anim-' + style : '')} style={{ '--dir': dir.current }}>
-              <h3 className="cbs-pane-title">{tab.label}</h3>
-              {tab.hint && <div className="cbs-pane-hint">{tab.hint}</div>}
-              {children}
-            </div>
+            {wrapPane ? wrapPane(tab.id, pane) : (
+              <div key={tab.id} className={'cbs-pane-in' + (playing ? ' cbs-anim-' + style : '')} style={{ '--dir': dir.current }}>
+                {pane}
+              </div>
+            )}
           </div>
         </div>
         <footer className="cbs-foot">
