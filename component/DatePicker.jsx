@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
-import { useExit } from "./motion.js"
+import { useExit, playInner } from "./motion.js"
 import Select from "./Select.jsx"
 
 // The brand date field + calendar, in place of the browser's <input type="date">. Styles: .cbdp-* in static/css/brand.css.
@@ -91,6 +91,14 @@ export default function DatePicker({ value = "", onChange, min, max, className =
   }, [open])
 
   const { y, m } = view
+  // a month change inside the calendar: the new days arrive in the Animations style, not on first opening
+  const days = useRef(null)
+  const month = useRef(null)
+  useLayoutEffect(() => {
+    const now = open ? y * 12 + m : null
+    if (now !== null && month.current !== null && month.current !== now) playInner(days.current, true)
+    month.current = now
+  }, [open, y, m])
   const monthOk = (yy, mm) => (!max || iso(yy, mm, 1) <= max) && (!min || iso(yy, mm + 1, 0) >= min)
   const step = (n) => { const t = new Date(y, m + n, 1); setView({ y: t.getFullYear(), m: t.getMonth() }); }
   const setYear = (yy) => setView({ y: yy, m: monthOk(yy, m) ? m : MONTHS.findIndex((_, i) => monthOk(yy, i)) })
@@ -143,6 +151,7 @@ export default function DatePicker({ value = "", onChange, min, max, className =
             </span>
             <button type="button" className="cbdp-nav" aria-label="Next month" disabled={!!max && iso(y, m + 1, 1) > max} onClick={() => step(1)}>&rsaquo;</button>
           </div>
+          <div ref={days} style={{ overflow: "clip", overflowClipMargin: 4 }}>
           <div className="cbdp-grid">
             {WEEKDAYS.map(w => <span key={w} className="cbdp-wd">{w}</span>)}
             {Array.from({ length: 42 }, (_, i) => {
@@ -154,6 +163,7 @@ export default function DatePicker({ value = "", onChange, min, max, className =
                 >{+v.slice(8)}</button>
               )
             })}
+          </div>
           </div>
           <div className="cbdp-foot">
             <button type="button" className="cbdp-link" disabled={!ok(today)} onClick={() => { commit(today); close(); }}>Today</button>

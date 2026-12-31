@@ -157,7 +157,8 @@ user's style (Slide, Rise or Cascade, 45ms a step), enter only, 1x.
 - **A page move** is: main tabs, sub-tabs and views, changing month or period, splash to the first screen, and the
   sign-in screens. Opening a window is not a page move, and neither is changing tab inside one.
 - **Tabs inside a window** follow Animations (style and speed): the old tab's contents leave, then the new ones
-  arrive. In Cascade they go part by part; mark a wrapper `data-steps` so its children are the parts.
+  arrive. In Cascade they go part by part; mark a wrapper `data-steps` so its children are the parts. A month step
+  in the date picker only brings the new days in, so clicking through months stays quick.
 - **Sign-in screens** show before the user's settings are known: they always use the default (Slide, Normal).
 - **Page transition styles:** Slide moves the page a full page width (forward: the old one leaves to the left, the
   new one comes from the right; back is the mirror). Rise sinks the old page and lifts the new one, 60px. Fade

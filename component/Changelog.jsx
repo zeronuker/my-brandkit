@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useExit } from './motion.js'
+import { useExit, showInner, hideInner } from './motion.js'
 
 /**
  * Renders a `CHANGELOG` array (see changelog-template/changelog.js.template)
@@ -48,7 +48,7 @@ export default function Changelog({ changelog }) {
       )}
 
       {history.mounted && (
-        <div style={{ animation: history.closing ? 'cb-fade-out var(--cb-dur) var(--cb-ease-in) forwards' : 'cb-fade-in var(--cb-dur) var(--cb-ease)' }}>
+        <div ref={history.closing ? hideInner : showInner} style={{ animation: history.closing ? 'cb-fade-out var(--cb-dur) var(--cb-ease-in) forwards' : 'cb-fade-in var(--cb-dur) var(--cb-ease)' }}>
           {past.map((entry) => <ChangelogEntry key={entry.v} entry={entry} />)}
         </div>
       )}

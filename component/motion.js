@@ -39,14 +39,15 @@ const AWAY = { slide: '-120px 0', rise: '0 60px', cascade: '0 24px' }
 // The block itself is left alone (its height or width is the app's job): its children move, or, in
 // Cascade, its [data-step] parts one after another. A block that grows is marked data-grows: it opens
 // first (in half a step) and only then do its contents arrive, or the movement happens out of sight.
-// A wrapper marked data-steps cascades its own children instead of arriving as one piece. `on` false only clears what an earlier close left;
+// A wrapper marked data-steps cascades its own children instead of arriving as one piece.
+// A box marked data-self moves itself (a canvas has no children to move). `on` false only clears what an earlier close left;
 // `times` stretches it where the app deliberately takes longer.
 export function playInner(box, open, on = true, times = 1) {
   const style = document.documentElement.dataset.inner
   if (!box || !AWAY[style]) return
   const cascade = style === 'cascade'
   const marked = cascade ? box.querySelectorAll('[data-step]') : []
-  const kids = [...box.children]
+  const kids = box.hasAttribute('data-self') ? [box] : [...box.children]
   const parts = marked.length ? [...marked]
     : cascade ? kids.flatMap(k => k.hasAttribute('data-steps') ? [...k.children] : [k]) : kids
   // only our own: spinners and other loops inside the block keep running
