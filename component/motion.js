@@ -38,15 +38,19 @@ const AWAY = { slide: '-120px 0', rise: '0 60px', cascade: '0 24px' }
 
 // The block itself is left alone (its height or width is the app's job): its children move, or, in
 // Cascade, its [data-step] parts one after another. A block that grows is marked data-grows: it opens
-// first (in half a step) and only then do its contents arrive, or the movement happens out of sight. `on` false only clears what an earlier close left;
+// first (in half a step) and only then do its contents arrive, or the movement happens out of sight.
+// A wrapper marked data-steps cascades its own children instead of arriving as one piece. `on` false only clears what an earlier close left;
 // `times` stretches it where the app deliberately takes longer.
 export function playInner(box, open, on = true, times = 1) {
   const style = document.documentElement.dataset.inner
   if (!box || !AWAY[style]) return
   const cascade = style === 'cascade'
   const marked = cascade ? box.querySelectorAll('[data-step]') : []
-  const parts = marked.length ? [...marked] : [...box.children]
-  parts.forEach(p => p.getAnimations({ subtree: true }).forEach(a => a.cancel()))
+  const kids = [...box.children]
+  const parts = marked.length ? [...marked]
+    : cascade ? kids.flatMap(k => k.hasAttribute('data-steps') ? [...k.children] : [k]) : kids
+  // only our own: spinners and other loops inside the block keep running
+  kids.forEach(k => k.getAnimations({ subtree: true }).forEach(a => { if (a.id === 'cb-inner') a.cancel() }))
   const ms = on ? motionMs() * times : 0
   if (!ms) return
   const away = { opacity: 0, translate: AWAY[style] }
@@ -54,6 +58,7 @@ export function playInner(box, open, on = true, times = 1) {
   const grows = box.hasAttribute('data-grows')
   const span = !open && grows ? ms * .6 : ms // closing: the contents have left before the block has shut
   parts.forEach((part, i) => part.animate(open ? [away, {}] : [{}, away], {
+    id: 'cb-inner',
     // a cascade close runs bottom-up and fits inside one speed step
     duration: cascade && !open ? span / 2 : span,
     delay: open ? (grows ? ms / 2 : 0) + (cascade ? Math.min(i, 23) * 90 : 0)
