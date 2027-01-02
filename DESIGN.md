@@ -217,8 +217,8 @@ checks before going live.
    changed lines). A colour that is meant to be fixed gets `brand-ok` on its line.
 
 **Build to lines 1, 2, 5 and 6 every time. Run the full test only when the user asks** ("run the full test"):
-browser checks, screenshots, device sizes, dark and light, `check:fit`, and the report. Without being asked, run
-only `npm run check:brand` (it takes a second), then say in one line that the full test was not run.
+browser checks, screenshots, device sizes, dark and light, `check:fit`, and the report. Ask before running
+`npm run check:brand` (it takes a second), after all tasks are done, and say what was not checked.
 
 The full test report is a short table, pass / fail / not tested, for each line above, and for animations each
 thing that appears or closes, with how it enters, exits and behaves with animations off.
